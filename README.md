@@ -40,8 +40,23 @@ rpg-text-adventure/            # 技能本体（Agent Skills 格式）
 └── scripts/
     └── roll.py                # 掷骰脚本（只用标准库）
 
+hogwarts-rpg/                  # 霍格沃茨专版（独立技能，可单独安装）
+├── SKILL.md                   # 七条铁律、回合流程、霍格沃茨机制速览、专属自检
+├── references/
+│   ├── session-zero.md        # 年代问卷、建角色、魔杖仪式、分院仪式、开场位置
+│   ├── eras-and-canon.md      # 五个年代、各年代在任教职工、原作事件、原作人物扮演要点
+│   ├── magic.md               # 施咒规则、掌握度、分年级咒语表与 DC、走火、决斗、魔药、硬规则
+│   ├── school-life.md         # 校历、作息、课表、作业成绩、O.W.L.s、学院杯、巡查时钟、魁地奇
+│   ├── wizarding-world.md     # 四大学院、城堡、禁林、霍格莫德、对角巷、魔法社会、货币、生物
+│   ├── story.md               # 学年主线结构、18 个原创钩子、原创 NPC、多学年长线
+│   ├── style.md               # 文风、人民文学版 / 皇冠版译名对照、楼层说法、题材套话
+│   └── core/                  # 通用规则（从 rpg-text-adventure 复制，冲突时以霍格沃茨文件为准）
+├── assets/                    # 学生卡、存档模板
+└── scripts/roll.py
+
 gem/
-└── GEM_INSTRUCTIONS.md        # 单文件精简版，用于 Gemini Gem / AI Studio 系统指令
+├── GEM_INSTRUCTIONS.md        # 通用版单文件，用于 Gemini Gem / AI Studio 系统指令
+└── HOGWARTS_GEM.md            # 霍格沃茨版单文件
 ```
 
 ## 安装与使用
@@ -74,6 +89,22 @@ cp -r rpg-text-adventure .gemini/skills/
 - 把 `gem/GEM_INSTRUCTIONS.md` 放进 System Instructions。
 - 打开 **Code execution**，掷骰就是真随机。
 - Gemini 3 系列建议保持默认 temperature（1.0）。如果更在意前后一致，可以把 thinking level 调高。
+
+### 霍格沃茨专版
+
+安装方式同上，把 `rpg-text-adventure` 换成 `hogwarts-rpg`，Gem 用 `gem/HOGWARTS_GEM.md`，知识文件上传 `hogwarts-rpg/references/` 下的文件。
+
+相比通用版，它额外处理了这些问题：
+
+- **原作一致性**：五个可选年代，各年代在任教职工表，救世主时代每学年的背景事件和黑魔法防御术教授，按年代判断地点是否存在；拿不准的原作细节用原创填补，不编造。
+- **原作人物不抢戏**：PC 不能代替原作主角；教授按原作性格行事，不当救星。
+- **魔法有门槛**：咒语按年级学习，掌握度分四档，施咒 DC 取决于熟练度；有走火表；魔法世界的硬规则不能为剧情打破。
+- **校园时间轴**：日期和时段、课表、作业截止、宵禁、学院杯、期末与 O.W.L.s。
+- **专属玩法**：魔杖仪式（杖芯带机制）、分院帽对话（学院由玩家定）、巡查时钟（夜游被谁抓）、魁地奇关键时刻结算、决斗礼仪、多步熬魔药。
+- **译名**：人民文学版与台湾皇冠版可切换，楼层用中文说法。
+- **未成年人**：感情线有明确的年龄边界。
+
+建议玩法：开局回"默认"，从 1980 年代中期一年级开始。这段时间原作写得少，原创空间最大，又能见到熟悉的教授。
 
 ## 游玩速查
 
